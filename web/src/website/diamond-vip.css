@@ -1,8 +1,8 @@
 /* Additive VIP module; the original fruit-card styles are left untouched. */
 .site-card-stack{position:relative;isolation:isolate;display:flex;flex-direction:column}
 .site-card-stack>.site-game{position:relative;z-index:2}
-.vip-stack{position:relative;z-index:1;box-sizing:border-box;width:100%;margin:0 0 -16px;border:1px solid #ffffff40;border-bottom:0;border-radius:28px 28px 0 0;background:linear-gradient(135deg,#665775,#806575);color:#fff;overflow:hidden}
-.vip-stack[data-open=true]{margin-bottom:16px;border-bottom:1px solid #ffffff40;border-radius:28px}
+.vip-stack{position:relative;z-index:1;box-sizing:border-box;width:100%;margin:0 0 -80px;padding-bottom:64px;border:1px solid #ffffff40;border-radius:28px;background:linear-gradient(135deg,#665775,#806575);color:#fff;overflow:hidden}
+.vip-stack[data-open=true]{margin-bottom:16px;padding-bottom:0;border-radius:28px}
 .vip-trigger{display:flex;align-items:center;justify-content:center;width:100%;height:76px;padding:0 0 10px;border:0;border-radius:28px 28px 0 0;background:transparent;color:#fff;font:inherit;cursor:pointer}
 .vip-trigger:focus-visible{outline:2px solid #fff;outline-offset:-7px}
 .vip-portal{position:relative;display:block;width:94px;height:26px;border-radius:50%;background:radial-gradient(ellipse,#17131e 26%,#292030 44%,#a18fae 51%,#e7dfea 54%,#a694af 58%,transparent 70%);transform:rotate(-7deg)}

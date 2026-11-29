@@ -22,4 +22,4 @@ node scripts/package-static.mjs
 
 本次视觉调整：仅 VIP 改用淡粉橙紫渐变和白色文字，介绍区使用同一背景。入口以可点击的黑洞图案替代文字和手指，保留无障碍名称。网页徽章使用同尺寸、保留透明通道的 WebP 交付副本（约 203 KB），对话预览内嵌该图片以避开外部图片加载失败；NFT 元数据仍指向原始 PNG。
 
-最终接入方式：以 GitHub feat/diamond-vip-design 原版页面为基准，原水果组件、原 website.css、style.css 和 AgentStart 保持一致；仅在 Website 加入 VIP 组件与叠放容器。VIP 样式独立在 diamond-vip.css。收起时只有上方圆角，底边为直线，展开时恢复完整圆角。使用新合约对应的完整透明徽章。
+最终接入方式：以 GitHub feat/diamond-vip-design 原版页面为基准，原水果组件、原 website.css、style.css 和 AgentStart 保持一致；仅在 Website 加入 VIP 组件与叠放容器。VIP 样式独立在 diamond-vip.css。收起时 VIP 卡片底部延伸并藏入水果卡片后方，圆角和接缝均由前景水果卡片遮挡；展开时露出完整圆角。使用新合约对应的完整透明徽章。
