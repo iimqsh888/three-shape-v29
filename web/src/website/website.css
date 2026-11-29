@@ -4,21 +4,33 @@
 .site-shell{width:100%;max-width:416px;padding:16px 16px 24px}.site-game-main .ts-card{width:100%;max-width:384px}.site-language{display:flex;justify-content:flex-end;gap:4px;margin:0 2px 10px}.site-language button{background:transparent;border:0;border-radius:999px;padding:6px 10px;color:#8b7b9b;cursor:pointer;font-size:11px;font-weight:700}.site-language button[aria-pressed=true]{background:#fffefb;color:#362449}.agent-start{padding:19px}.ts-card .ts-play h1{font-size:32px}.ts-card .ts-reels>div{font-size:44px}@media(max-width:416px){.site-shell{padding:16px 16px 24px}}@media(max-width:340px){.site-shell{padding-inline:10px}.ts-card .ts-head{padding-inline:14px}.ts-card .ts-brand{font-size:20px}.ts-card .ts-play h1{font-size:29px}}
 
 .site-network {max-width:384px;margin:0 auto 12px;color:#797083;font-size:11px;line-height:1.65;text-align:center;}
-/* The membership card sits behind the fruit card and emerges beneath it. */
-.site-game{position:relative;z-index:2;pointer-events:none}.site-game-main{pointer-events:auto}.vip-stack{position:relative;margin-top:-26px;z-index:1}.vip-card{position:relative;display:flex;flex-direction:column;align-items:center;width:100%;overflow:hidden;isolation:isolate;padding:54px 24px 22px;border:1px solid #d9bf7a;border-radius:0 0 28px 28px;background:radial-gradient(ellipse at 50% 35%,#536459 0%,#263b35 38%,#132720 76%);color:#fff3ce;box-shadow:0 18px 32px #173b2424;text-align:center;cursor:pointer;font:inherit}.vip-card::before{content:'';position:absolute;inset:36px 12px 12px;border:1px solid #d8c18b45;border-radius:18px;pointer-events:none;z-index:-1}.vip-card-top{display:flex;justify-content:space-between;width:100%;font-size:10px;letter-spacing:1.6px;color:#decda5}.vip-badge{width:196px;height:196px;object-fit:contain;filter:drop-shadow(0 9px 24px #ead8a329);margin:12px 0 0}.vip-card-title{font-size:35px;letter-spacing:1px;font-weight:800}.vip-card-subtitle{font-size:14px;line-height:1.8;color:#c6c9b3;margin:6px 0 22px}.vip-card-entry{display:flex;justify-content:space-between;align-items:center;width:100%;border-top:1px solid #d8c18b55;padding:18px 2px 0;font-size:16px;font-weight:700;letter-spacing:1px}.vip-card-entry>span{font-size:22px;font-weight:400}.vip-card:hover{border-color:#f6df9d}.vip-caption{display:flex;justify-content:space-between;gap:8px;margin:14px 6px 0;font-size:12px;color:#65765d}.vip-details{padding:24px 20px;background:#fffefb;border:1px solid #e4dfcd;border-radius:24px;margin-top:18px}.vip-details .vip-eyebrow{font-size:12px;letter-spacing:2px;color:#82713e}.vip-details h2{font-size:23px;line-height:1.5;margin:8px 0 14px;color:#244033}.vip-details h3{font-size:17px;color:#244033;margin-top:24px}.vip-details p{font-size:15px;line-height:1.8;color:#65705e}.vip-details dl>div{padding:12px 0;border-bottom:1px solid #e8e8dc}.vip-details dt{font-size:14px;color:#78816f}.vip-details dd{font-size:16px;color:#244033;margin:7px 0 0;font-weight:700;line-height:1.6}.vip-details .vip-cost{font-size:14px;color:#875b36}.vip-copy{width:100%;border:0;border-radius:16px;padding:16px 12px;background:#244536;color:#fff5d9;font:inherit;font-size:16px;cursor:pointer}.vip-details a{font-size:14px;color:#456345;text-underline-offset:4px}.vip-details textarea{width:100%;min-height:160px;font:inherit;font-size:14px;line-height:1.7;box-sizing:border-box;margin-top:14px}.vip-details p:empty{display:none}@media(prefers-reduced-motion:no-preference){.vip-card{transition:filter .2s}.vip-card:hover{filter:brightness(1.08)}}
-
-/* Rear VIP card: expose the top entry above the foreground fruit card. */
+/* Equal-width overlapping cards: VIP remains behind the fruit card. */
 .site-card-stack{position:relative;isolation:isolate;display:flex;flex-direction:column}
-.site-card-stack .vip-stack{margin:0 8px -360px;z-index:1}
-.site-card-stack .site-game{z-index:2}
-.site-card-stack .vip-card{height:432px;padding:0 18px 22px;border-radius:28px;overflow:visible;box-sizing:border-box}
-.site-card-stack .vip-card::before{inset:10px;border-radius:20px}
-.site-card-stack .vip-card-entry{box-sizing:border-box;min-height:72px;flex-shrink:0;padding:12px 4px 22px;border:0;font-size:16px;letter-spacing:.4px}
-.site-card-stack .vip-card-top{font-size:10px;padding-top:10px;flex-shrink:0}
-.site-card-stack .vip-badge{display:block;width:100%;max-width:290px;height:230px;object-fit:contain;object-position:center;flex-shrink:0;padding:12px;box-sizing:border-box;margin:4px 0}
-.site-card-stack .vip-card-title{font-size:27px}
-.site-card-stack .vip-card-subtitle{font-size:13px;margin:2px 0 0}
-.site-card-stack .vip-stack[data-open=false] .vip-caption{display:none}
-.site-card-stack .vip-stack[data-open=true]{margin-bottom:16px}
-.site-card-stack .vip-stack[data-open=true] .vip-card-entry{padding-bottom:12px}
+.site-game{position:relative;z-index:2;pointer-events:none}.site-game-main{pointer-events:auto}
+.vip-stack{position:relative;z-index:1;margin:0 0 -360px}
+.vip-card{position:relative;display:flex;flex-direction:column;align-items:center;box-sizing:border-box;width:100%;height:432px;padding:0 22px 22px;border:1px solid #9485b1;border-radius:28px;background:radial-gradient(ellipse at 50% 43%,#45355f 0%,#211b36 48%,#131121 100%);color:#eee5ff;box-shadow:0 16px 35px #14102430;text-align:center;cursor:pointer;font:inherit;isolation:isolate}
+.vip-card::before{content:'';position:absolute;inset:10px;border:1px solid #cec0ed26;border-radius:20px;pointer-events:none;z-index:-1}
+.vip-card-entry{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;width:100%;min-height:72px;flex-shrink:0;gap:4px;padding:8px 0 16px;box-sizing:border-box}
+.vip-entry-label{font-size:16px;line-height:1.5;letter-spacing:.4px;font-weight:700;text-align:center}
+.vip-card-entry>span:last-child{font-size:22px;font-weight:400;text-align:center;color:#d3c4ee}
+.vip-entry-badge{display:block;width:44px;height:44px;object-fit:contain;object-position:center}
+.vip-card-top{display:flex;flex-direction:column;align-items:center;gap:6px;width:100%;font-size:11px;line-height:1.4;letter-spacing:2px;color:#c1b4d8;padding-top:4px;flex-shrink:0}
+.vip-badge{display:block;width:100%;max-width:290px;height:230px;object-fit:contain;object-position:center;flex-shrink:0;padding:12px;box-sizing:border-box;margin:4px 0;filter:drop-shadow(0 10px 24px #be8fff30)}
+.vip-card-title{font-size:27px;line-height:1.3;letter-spacing:2px;font-weight:700;text-align:center}
+.vip-card-subtitle{font-size:12px;line-height:1.8;color:#bfb4d1;margin:6px 0 0;text-align:center}
+.vip-caption{display:flex;justify-content:center;flex-wrap:wrap;gap:6px 18px;margin:14px 0 0;font-size:11px;color:#78688c;text-align:center}
+.vip-stack[data-open=false] .vip-caption{display:none}.vip-stack[data-open=true]{margin-bottom:16px}
+.vip-details{box-sizing:border-box;width:100%;padding:24px 22px;background:#f1edf7;border:1px solid #d8cee5;border-radius:28px;margin-top:16px;text-align:center;color:#352b48}
+.vip-details .vip-eyebrow{font-size:11px;letter-spacing:2px;color:#79698c}
+.vip-details h2{font-size:20px;line-height:1.6;margin:10px 0 14px;color:#352b48;font-weight:700}
+.vip-details h3{font-size:16px;color:#4c3b65;margin:24px 0 10px}
+.vip-details p{font-size:13px;line-height:1.9;color:#756683;max-width:32em;margin:12px auto}
+.vip-details dl{margin:18px 0}.vip-details dl>div{padding:14px 0;border-bottom:1px solid #d8cee5}
+.vip-details dt{font-size:12px;line-height:1.6;color:#82708d}.vip-details dd{font-size:14px;color:#483459;margin:7px 0 0;font-weight:600;line-height:1.8}
+.vip-details .vip-cost{font-size:12px;color:#8b6659}
+.vip-copy{width:100%;border:1px solid #78608e;border-radius:16px;padding:15px 10px;background:#30213f;color:#f6eefa;font:inherit;font-size:14px;line-height:1.6;cursor:pointer;margin-top:12px}
+.vip-details a{font-size:12px;line-height:1.8;color:#705084;text-underline-offset:4px}
+.vip-details textarea{width:100%;min-height:160px;font:inherit;font-size:14px;line-height:1.7;box-sizing:border-box;margin-top:14px}.vip-details p:empty{display:none}
 .site-game-main .ts-logo{object-fit:contain;object-position:center;flex-shrink:0;border-radius:0}
+:root{background:#e8e4f0}.site-game-main .ts-card{background:#f5f2fa}
+@media(max-width:360px){.vip-card{padding-inline:14px}.vip-entry-label{font-size:14px;letter-spacing:0}.vip-details{padding:22px 16px}}
