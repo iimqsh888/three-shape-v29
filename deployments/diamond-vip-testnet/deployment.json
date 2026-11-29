@@ -1,0 +1,11 @@
+{
+  "chainId": 97,
+  "mode": "public BSC testnet",
+  "notice": "Isolated TEST identity, fruits and token. NOT official Agent ID and NOT real 3SHAPE.",
+  "deployer": "0x1D51385dB10165b778968BDbf77300afA9f386ba",
+  "bytecodeHash": "0xbd7ef565e1ab2eca87c8437c7964f14f17480e395d167500494cafec507d3c8d",
+  "imageURI": "https://raw.githubusercontent.com/iimqsh888/three-shape-v29/905a3881c5da757d4bf3de7b405c716f2637ccd4/web/public/assets/vip/diamond-vip.png",
+  "transactions": [],
+  "status": "awaiting-testnet-gas",
+  "minimumBudgetTBNB": "0.0015"
+}
