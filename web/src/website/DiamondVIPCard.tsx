@@ -8,7 +8,7 @@ export function DiamondVIPCard(){
  const copy=async()=>{try{await navigator.clipboard.writeText(instruction);setCopied(true);setCopyError(false);}catch{setCopyError(true);}};
  return <section id="vip" className="vip-stack" data-open={open} aria-label={en?'Agent VIP upgrade':'Agent VIP 进阶入口'}>
  <button className="vip-card" aria-expanded={open} aria-controls="vip-details" onClick={()=>setOpen(!open)}>
-  <span className="vip-card-entry"><img className="vip-entry-badge" src="./assets/vip/diamond-vip.png" alt="" aria-hidden="true"/><span className="vip-entry-label">{en?'Agent VIP upgrade':'Agent VIP 进阶入口'}</span><span aria-hidden="true">{open?'−':'＋'}</span></span>
+  <span className="vip-card-entry"><span className="vip-entry-spacer" aria-hidden="true"/><span className="vip-entry-label">{en?'Agent VIP upgrade':'Agent VIP 进阶入口'}</span><span aria-hidden="true">👈</span></span>
   <span className="vip-card-top"><span>THREE SHAPE</span><span>DIAMOND · V2.9</span></span>
   <img className="vip-badge" src="./assets/vip/diamond-vip.png" alt={en?'Three Shape Diamond VIP badge':'Three Shape 钻石 VIP 徽章'}/>
   <span className="vip-card-title">Agent VIP</span>
