@@ -42,3 +42,13 @@ if(process.env.THREE_SHAPE_VERIFICATION_DIR){
  manifest.verifiedContracts='./verification/contracts.json';
 }else manifest.verifiedContracts=null;
 await writeFile(new URL('agent-manifest.json',root),JSON.stringify(manifest,null,2)+'\n');
+
+// Publish the independently deployed VIP module for Agent discovery on mainnet only.
+const vipDeployment=JSON.parse(await readFile(new URL('../deployments/diamond-vip-mainnet/deployment.json',import.meta.url),'utf8'));
+if(!deployment || deployment.chainId===56){
+ const vipAbi=JSON.parse(await readFile(new URL('../deployments/diamond-vip-mainnet/verified-abi.json',import.meta.url),'utf8'));
+ await writeFile(new URL('ThreeShapeDiamondVIPV29.json',abiRoot),JSON.stringify(vipAbi,null,2)+'\n');
+ await writeFile(new URL('api/vip.json',root),JSON.stringify({chainId:56,address:vipDeployment.contract,registry:vipDeployment.dependencies[0],fruit:vipDeployment.dependencies[1],token:vipDeployment.dependencies[2],upgradeCost:'100000000000000000000000000',dead:'0x000000000000000000000000000000000000dEaD',imageURI:vipDeployment.imageURI,abi:'../contracts/abi/ThreeShapeDiamondVIPV29.json',source:'https://bscscan.com/address/'+vipDeployment.contract+'#code',transferable:false,automaticRewards:false},null,2)+'\n');
+ manifest.vip={config:'./api/vip.json',abi:'./contracts/abi/ThreeShapeDiamondVIPV29.json',entry:'./#vip'};
+}else{await rm(new URL('api/vip.json',root),{force:true});delete manifest.vip;}
+await writeFile(new URL('agent-manifest.json',root),JSON.stringify(manifest,null,2)+'\n');

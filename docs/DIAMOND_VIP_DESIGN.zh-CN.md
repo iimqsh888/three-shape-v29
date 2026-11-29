@@ -1,6 +1,6 @@
 # V2.9 Agent 钻石 VIP 扩展
 
-状态：本地实现，未部署、未发送主网交易。基于 feat/bsc-source-verification。
+状态：独立模块已部署 BSC 主网并通过 BscScan 源码验证。合约 `0xE7730415a48E1285abACb8aF0Ac2EB9528841094`；记录见 `deployments/diamond-vip-mainnet/`。官网 VIP 卡片与 Agent 指令接入已实现，发布状态需另行核对。
 
 ## 最终规则
 
@@ -39,4 +39,4 @@ NFT 元数据含等级、Agent ID 和部署时固定的图片 URI，无图片替
 转移限制、元数据与不存在的 VIP。测试使用本地依赖，不等于主网验证或审计。
 
 上线前还需正式徽章 URI、真实依赖分叉验证、部署产物及源码核验、官网与 MCP 接入。
-尚未重新执行官方 Registry 分叉检查。未修改官网、主网配置或 Termius 部署指令。
+主网分叉检查见 `reports/diamond-vip-mainnet-fork.json`。官网通过独立卡片和 Agent 指令发现接入；不修改原游戏合约。

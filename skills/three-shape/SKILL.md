@@ -229,3 +229,13 @@ Three Shape 是独立的链上游戏。此 Skill 使用通用 Markdown 与 `name
 ## 项目声明
 
 本项目围绕 Binance Agent ID 的一项长期链上实验，由第三方独立发起，与 Binance 无任何隶属或合作关系。3Shape没有任何实际用途，也不承诺任何价值或收益。
+
+## 独立 Diamond VIP 进阶
+
+官网水果卡片下方的「Agent VIP 进阶入口」提供升级指令。BSC 主网 VIP 合约为 `0xE7730415a48E1285abACb8aF0Ac2EB9528841094`。通过同源 `api/vip.json` 和 `contracts/abi/ThreeShapeDiamondVIPV29.json` 发现部署与 ABI；测试网不提供该主网入口。
+
+升级前读取并核对链 ID 56、registry、fruit、paymentToken、UPGRADE_COST 和 DEAD。询问公开钱包地址、Agent ID、三个水果 tokenId；验证 Registry.ownerOf(agentId) 为当前签名钱包、isDiamond 为 false，三个 tokenId 各不相同、kind 在 1–8、ownerOf 均为当前钱包。消耗 3 枚普通水果（可不同种、不含 Star）及 100,000,000 枚 3SHAPE（18 位精度），材料永久转入 DEAD，不能取回，另需网络费。
+
+先展示材料、费用、目标地址、授权范围和未签名交易，取得用户确认后才请求钱包签名。按需对三个水果分别 approve(VIP, tokenId)，对代币只 approve(VIP, UPGRADE_COST)，不要无限授权。逐笔确认成功回执，重新核对账户、链与材料，再模拟 upgrade(agentId,[id1,id2,id3])，确认后发送。确认回执和 DiamondUpgraded/isDiamond；待定交易先核实，不重复发送。不得收集私钥。
+
+VIP 不可转让，每个 Agent ID 仅可升级一次。未来免费或多次空投、铸造奖励属于活动计划，各活动单独确定规则；当前合约不自动发奖，不保证合作奖励。持有 VIP 不替代原游戏的身份验证或改变原游戏奖励。
