@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import {createServer} from 'node:http';
 import solc from 'solc';
 import ganache from 'ganache';
 import {BrowserProvider, ContractFactory, parseEther} from 'ethers';
@@ -15,6 +16,13 @@ assert.deepEqual((output.errors??[]).filter(e=>e.severity==='error'), []);
 const find = name => Object.values(output.contracts).map(cs=>cs[name]).find(Boolean);
 
 test('diamond VIP: exact payment, identity binding, material validation, soulbound and atomic rollback', async()=>{
+  const badge=fs.readFileSync(new URL('../web/public/assets/vip/diamond-vip.png',import.meta.url));
+  const imageServer=createServer((req,res)=>{
+    if(req.url!=='/diamond-vip.png'){res.writeHead(404);res.end();return;}
+    res.writeHead(200,{'Content-Type':'image/png'});res.end(badge);
+  });
+  await new Promise(resolve=>imageServer.listen(0,'127.0.0.1',resolve));
+  const imageURI=`http://127.0.0.1:${imageServer.address().port}/diamond-vip.png`;
   const engine=ganache.provider({logging:{quiet:true},chain:{chainId:1337}});
   const provider=new BrowserProvider(engine,'any',{cacheTimeout:-1}); provider.pollingInterval=10;
   try {
@@ -28,7 +36,7 @@ test('diamond VIP: exact payment, identity binding, material validation, soulbou
     const registry=await deploy('VIPRegistryV29');
     const fruit=await deploy('ThreeShapeNFTV29',[wallet]);
     const token=await deploy('ThreeShapeTokenV29',[wallet,wallet]);
-    const vip=await deploy('ThreeShapeDiamondVIPV29',[registry.target,fruit.target,token.target,'ipfs://badge']);
+    const vip=await deploy('ThreeShapeDiamondVIPV29',[registry.target,fruit.target,token.target,imageURI]);
     const dead=await vip.DEAD(), cost=parseEther('100000000');
     await (await registry.mint(wallet,0)).wait();
     await (await registry.mint(wallet,42)).wait();
@@ -69,13 +77,17 @@ test('diamond VIP: exact payment, identity binding, material validation, soulbou
     await assert.rejects(vip.upgrade.staticCall(0,[1,2,3]),/already diamond/);
     for (const run of [()=>vip.transferFrom.staticCall(wallet,stranger,0),()=>vip['safeTransferFrom(address,address,uint256)'].staticCall(wallet,stranger,0),()=>vip['safeTransferFrom(address,address,uint256,bytes)'].staticCall(wallet,stranger,0,'0x'),()=>vip.approve.staticCall(stranger,0),()=>vip.setApprovalForAll.staticCall(stranger,true)]) await assert.rejects(run());
     const uri=await vip.tokenURI(0), metadata=JSON.parse(Buffer.from(uri.split(',')[1],'base64').toString());
-    assert.equal(metadata.image,'ipfs://badge');
+    assert.equal(metadata.image,imageURI);
+    const loadedImage=await fetch(metadata.image);
+    assert.equal(loadedImage.status,200);
+    assert.equal(loadedImage.headers.get('content-type'),'image/png');
+    assert.deepEqual(Buffer.from(await loadedImage.arrayBuffer()),badge);
     assert.equal(metadata.attributes[1].value,'0');
     await assert.rejects(vip.tokenURI(42));
     // No code dependencies are accepted, even on isolated test chains.
     const a=find('ThreeShapeDiamondVIPV29');
     await assert.rejects(new ContractFactory(a.abi,'0x'+a.evm.bytecode.object,signer).deploy(wallet,fruit.target,token.target,'ipfs://badge'));
-  } finally {provider.destroy(); await engine.disconnect();}
+  } finally {provider.destroy(); await engine.disconnect(); await new Promise(resolve=>imageServer.close(resolve));}
 });
 
 test('BSC deployment pins all three production dependencies', async()=>{
