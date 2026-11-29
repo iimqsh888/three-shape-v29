@@ -1,0 +1,17 @@
+{
+  "chainId": 56,
+  "address": "0xE7730415a48E1285abACb8aF0Ac2EB9528841094",
+  "submission": {
+    "status": "1",
+    "message": "OK",
+    "result": "5nh4trpdv5wtdheniixjrjwpfern8vwdj9bnkkuygkn8fzsu4n"
+  },
+  "verificationStatus": {
+    "status": "1",
+    "message": "OK",
+    "result": "Pass - Verified"
+  },
+  "exactSourceConfirmed": true,
+  "contractName": "ThreeShapeDiamondVIPV29",
+  "compilerVersion": "v0.8.24+commit.e11b9ed9"
+}

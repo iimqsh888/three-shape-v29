@@ -1,0 +1,16 @@
+{
+  "file": "web/public/assets/vip/diamond-vip.png",
+  "dimensions": [
+    1338,
+    988
+  ],
+  "mode": "RGBA",
+  "bytes": 3893507,
+  "sha256": "458ed7317ce7856869ff7e552fc01806b4f8f4985ea7a30d6869c0a08bc41027",
+  "transparent_pixels": 533592,
+  "partial_alpha_pixels": 27138,
+  "alpha_range": [
+    0,
+    255
+  ]
+}

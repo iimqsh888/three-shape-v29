@@ -1,0 +1,26 @@
+{
+  "mode": "LOCAL fork of BSC mainnet; impersonation and minted materials exist only locally",
+  "chainId": 56,
+  "publicTransactionsSent": 0,
+  "checks": [
+    "VIP deploys with all real BSC dependencies",
+    "Real Agent ID owner validated; actual V2.9 fruit and token interfaces complete upgrade",
+    "Duplicate upgrade and VIP transfer rejected; metadata uses production badge"
+  ],
+  "imageURI": "https://raw.githubusercontent.com/iimqsh888/three-shape-v29/905a3881c5da757d4bf3de7b405c716f2637ccd4/web/public/assets/vip/diamond-vip.png",
+  "dependencies": {
+    "registry": "0x60B9262456dE011F7d15a54CdD8c48bAaa8B022F",
+    "fruit": "0xcC819bFcD4F649A425705c6a0219Cd78920fC952",
+    "token": "0xb347a0D45c84f485dA649cda973b88b1267AF4B2"
+  },
+  "forkBlock": 136363657,
+  "dependencyCodeHashes": {
+    "registry": "0xc4006e6e6ffaaf6996116617392beabe4f5f0a0795841322f91c2ceac34d6ace",
+    "fruit": "0x6131ac1a4f238cb0170646003735e7771df8b0548119faeee8a0d86ac32c4b34",
+    "token": "0xffd582f4283a926271bf4b2412ea0262b8553b23875ad62465f38698c88ac89e"
+  },
+  "deploymentGasUsed": "2067801",
+  "upgradeGasUsed": "233675",
+  "status": "passed",
+  "checkedAt": "2026-11-29T05:07:25.957Z"
+}

@@ -1,0 +1,21 @@
+{
+  "chainId": 56,
+  "status": "deployed-and-checked",
+  "contract": "0xE7730415a48E1285abACb8aF0Ac2EB9528841094",
+  "transactionHash": "0x507b3a04dce5fe8e22de399cbb8a9d2710f21cd5d75e139a8bf7321e50c5c5d1",
+  "blockNumber": 136386214,
+  "deployer": "0x38cEC7F44d89F4dF6C977188947BdeB65d0358E8",
+  "nonce": 24,
+  "gasUsed": "2067801",
+  "feeBNB": "0.00010339005",
+  "runtimeCodeHash": "0x580ce5df0da12d33e5f6dda88a79d6a260583140f241b98577cc2fe378e63648",
+  "dependencies": [
+    "0x60B9262456dE011F7d15a54CdD8c48bAaa8B022F",
+    "0xcC819bFcD4F649A425705c6a0219Cd78920fC952",
+    "0xb347a0D45c84f485dA649cda973b88b1267AF4B2"
+  ],
+  "imageURI": "https://raw.githubusercontent.com/iimqsh888/three-shape-v29/905a3881c5da757d4bf3de7b405c716f2637ccd4/web/public/assets/vip/diamond-vip.png",
+  "totalUpgraded": "0",
+  "sourceVerification": "BscScan Pass - Verified; compiler, contract name and constructor arguments confirmed",
+  "checkedAt": "2026-11-29T07:57:15.709Z"
+}

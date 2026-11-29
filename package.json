@@ -4,14 +4,43 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "test": "node --test test/agent.test.mjs test/economics.test.mjs test/deployment-metadata.test.mjs",
-    "compile": "solcjs --bin --abi --base-path . --include-path node_modules -o artifacts contracts/ThreeShapeV29.sol contracts/ThreeShapeDeploymentV29.sol",
-    "test:evm": "node --test test/evm.integration.test.mjs"
+    "test": "node --test --test-isolation=none test/agent.test.mjs test/economics.test.mjs test/deployment-metadata.test.mjs test/public-copy.test.mjs test/server.test.mjs",
+    "compile": "node scripts/compile.mjs",
+    "test:evm": "npm run compile && node --test --test-isolation=none test/evm.integration.test.mjs",
+    "dev:card": "npm --prefix web run dev",
+    "build:card": "npm --prefix web run build",
+    "test:card": "npm --prefix web test",
+    "serve": "node server/index.mjs",
+    "test:security": "npm run compile && node --test --test-isolation=none test/security.integration.test.mjs",
+    "test:compatibility": "npm run compile && node --test --test-isolation=none test/compatibility.integration.test.mjs",
+    "build:card:testnet": "VITE_THREE_SHAPE_NETWORK=bsc-testnet npm --prefix web run build",
+    "deploy:testnet": "npm run compile && node scripts/bsc-testnet-deploy.mjs",
+    "test:testnet": "node scripts/bsc-testnet-test.mjs",
+    "test:adapter:testnet": "node scripts/bsc-testnet-adapter-test.mjs",
+    "serve:testnet": "node server/testnet.mjs",
+    "test:settlement": "npm run compile && node --test --test-isolation=none test/settlement.integration.test.mjs",
+    "test:fork:testnet": "node scripts/test-settlement-testnet-fork.mjs",
+    "test:api:testnet": "THREE_SHAPE_CONFIG=web/src/contracts/config/bsc-testnet-settlement.json node --test test/testnet-api.integration.test.mjs",
+    "test:identity": "npm run compile && node --test --test-isolation=none test/identity.integration.test.mjs",
+    "test:identity:fork": "node scripts/test-identity-mainnet-fork.mjs",
+    "build:market": "node scripts/build-market.mjs",
+    "test:market": "node --test test/market.evm.test.mjs test/market.model.test.mjs test/market.identity.test.mjs",
+    "test:market:contract": "node --test test/market.evm.test.mjs",
+    "check:public": "node scripts/check-public-resources.mjs",
+    "test:static": "node --test test/static-hosting.test.mjs",
+    "package:static": "npm run compile && npm run build:card && npm run check:public && node scripts/package-static.mjs",
+    "prepare:verification": "node scripts/prepare-bsc-verification.mjs",
+    "verify:bsc": "node scripts/verify-bsc.mjs",
+    "test:verification": "npm run compile && node --test --test-isolation=none test/source-verification.test.mjs",
+    "test:vip": "node --test test/diamond-vip.evm.test.mjs",
+    "test:vip:deployment": "node --test test/diamond-vip-testnet.evm.test.mjs",
+    "deploy:vip:testnet": "node scripts/diamond-vip-testnet.mjs"
   },
   "devDependencies": {
     "@openzeppelin/contracts": "5.0.2",
-    "solc": "0.8.24",
+    "esbuild": "0.25.12",
     "ethers": "6.13.5",
-    "ganache": "7.9.2"
+    "ganache": "7.9.2",
+    "solc": "0.8.24"
   }
 }

@@ -1,0 +1,16 @@
+{
+  "mode": "local Ganache chain 97 simulation",
+  "publicTestnetTransactionsSent": 0,
+  "command": "npm run test:vip:deployment",
+  "status": "passed",
+  "checks": [
+    "isolated testnet harness deployment",
+    "test token and fruit authorization",
+    "three mixed fruits and 100m test tokens transferred to DEAD",
+    "VIP bound to test Agent 1",
+    "VIP non-transferable and duplicate upgrade rejected",
+    "public image bytes match original PNG",
+    "repeating runner does not change nonce or deploy twice"
+  ],
+  "publicTestnetStatus": "awaiting-testnet-gas"
+}

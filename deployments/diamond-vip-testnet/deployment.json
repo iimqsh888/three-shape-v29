@@ -1,0 +1,61 @@
+{
+  "chainId": 97,
+  "mode": "public BSC testnet",
+  "notice": "Isolated TEST identity, fruits and token. NOT official Agent ID and NOT real 3SHAPE.",
+  "deployer": "0x1D51385dB10165b778968BDbf77300afA9f386ba",
+  "bytecodeHash": "0xbd7ef565e1ab2eca87c8437c7964f14f17480e395d167500494cafec507d3c8d",
+  "imageURI": "https://raw.githubusercontent.com/iimqsh888/three-shape-v29/905a3881c5da757d4bf3de7b405c716f2637ccd4/web/public/assets/vip/diamond-vip.png",
+  "transactions": [
+    {
+      "label": "deploy isolated VIP harness",
+      "hash": "0xcdcd6b8f0f9b1d040d6e57964a0c776627337378d39dc1ee2412ea2fbdf30aad",
+      "nonce": 0,
+      "status": "confirmed",
+      "blockNumber": 145495271,
+      "gasUsed": "5481807"
+    },
+    {
+      "label": "approve test token",
+      "hash": "0x4dce874555a6aef3ced88c1441f16d73e06c9ef4b1c8e4dff5b8a7030363fa85",
+      "nonce": 1,
+      "status": "confirmed",
+      "blockNumber": 145495281,
+      "gasUsed": "46414"
+    },
+    {
+      "label": "approve test fruits",
+      "hash": "0x3813656807bcbbfeca1794b24cc8855d74e89902ac1b8e3477255e754d015092",
+      "nonce": 2,
+      "status": "confirmed",
+      "blockNumber": 145495287,
+      "gasUsed": "46217"
+    },
+    {
+      "label": "upgrade test Agent 1",
+      "hash": "0x6ccdbc17e128ef990b68d5843563cd3491fe0a48ea5dccdd7463751cc7eb090c",
+      "nonce": 3,
+      "status": "confirmed",
+      "blockNumber": 145495292,
+      "gasUsed": "233209"
+    }
+  ],
+  "status": "tested",
+  "minimumBudgetTBNB": "0.0015",
+  "harness": "0xe646C11A58eFC2f04B7220D85B8e9d435e669335",
+  "contracts": {
+    "registry": "0x2CF5D5717A1255304Ed2DA759b8552EedF9d80a2",
+    "fruit": "0x0d6Cd9046d9d77320caC96c5AFFd41ba05032211",
+    "token": "0x6cb64853D3fAFBB5e550F4652F824CC0E2ffe704",
+    "vip": "0xF96E2325C916B7f45456030D8bD3bc6cBaBF3C1A"
+  },
+  "checkedAt": "2026-11-29T05:04:46.944Z",
+  "checks": [
+    "VIP bound to test Agent 1",
+    "three mixed ordinary fruits at DEAD",
+    "100m test token at DEAD",
+    "totalSupply unchanged",
+    "duplicate upgrade rejected",
+    "VIP transfer rejected",
+    "metadata uses exact public badge"
+  ]
+}

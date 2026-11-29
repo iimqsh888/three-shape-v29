@@ -1,0 +1,23 @@
+{
+  "chainId": 56,
+  "address": "0xae0F1b41C93a4c2BE12f41a9a2e3BA05d3fb6CC5",
+  "submission": {
+    "status": "1",
+    "message": "OK",
+    "result": "skfgjggvtfklmqznz1cxzjxwki2wtmihukgjlru6vezx5tu4ac"
+  },
+  "checkedAt": "2026-11-29T18:15:45.919Z",
+  "verificationStatus": {
+    "status": "0",
+    "message": "NOTOK",
+    "result": "Already Verified"
+  },
+  "constructorArgumentsMatch": false,
+  "similarMatch": "0xE7730415a48E1285abACb8aF0Ac2EB9528841094",
+  "differingSourceFiles": [],
+  "exactSourceConfirmed": false,
+  "contractName": "ThreeShapeDiamondVIPV29",
+  "compilerVersion": "v0.8.24+commit.e11b9ed9",
+  "sourceContentConfirmed": true,
+  "verificationType": "similar-match"
+}

@@ -1,0 +1,14 @@
+{
+  "chainId": 56,
+  "address": "0xae0F1b41C93a4c2BE12f41a9a2e3BA05d3fb6CC5",
+  "registry": "0x60B9262456dE011F7d15a54CdD8c48bAaa8B022F",
+  "fruit": "0xcC819bFcD4F649A425705c6a0219Cd78920fC952",
+  "token": "0xb347a0D45c84f485dA649cda973b88b1267AF4B2",
+  "upgradeCost": "100000000000000000000000000",
+  "dead": "0x000000000000000000000000000000000000dEaD",
+  "imageURI": "https://raw.githubusercontent.com/iimqsh888/three-shape-v29/5de2a1ac820967f61877038c8ca35a39467a3a7b/web/public/assets/vip/diamond-vip-complete.png",
+  "abi": "../contracts/abi/ThreeShapeDiamondVIPV29.json",
+  "source": "https://bscscan.com/address/0xae0F1b41C93a4c2BE12f41a9a2e3BA05d3fb6CC5#code",
+  "transferable": false,
+  "automaticRewards": false
+}
