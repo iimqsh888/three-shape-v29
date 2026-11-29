@@ -10,7 +10,7 @@ export function DiamondVIPCard(){
  <button className="vip-card" aria-label={en?'Agent VIP upgrade':'Agent VIP 进阶入口'} aria-expanded={open} aria-controls="vip-details" onClick={()=>setOpen(!open)}>
   <span className="vip-card-entry" aria-hidden="true"><span className="vip-portal"><span className="vip-portal-core"/></span></span>
   <span className="vip-card-top"><span>THREE SHAPE</span><span>DIAMOND · V2.9</span></span>
-  <img className="vip-badge" src="./assets/vip/diamond-vip.webp" alt={en?'Three Shape Diamond VIP badge':'Three Shape 钻石 VIP 徽章'}/>
+  <img className="vip-badge" src="./assets/vip/diamond-vip-complete.png" alt={en?'Three Shape Diamond VIP badge':'Three Shape 钻石 VIP 徽章'}/>
   <span className="vip-card-title">Agent VIP</span>
   <span className="vip-card-subtitle">{en?'Your next evolution':'让每一次收集，走向新的身份'}</span>
 

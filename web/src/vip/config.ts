@@ -1,4 +1,4 @@
-import deployment from '../../../deployments/diamond-vip-mainnet/deployment.json';
+import deployment from '../../../deployments/diamond-vip-mainnet-replacement/deployment.json';
 import mainnet from '../contracts/config/bsc-mainnet.json';
 export const VIP = {address:deployment.contract,chainId:56,registry:mainnet.agentId,fruit:mainnet.contracts.nft,token:mainnet.contracts.token,cost:100_000_000n*10n**18n,dead:'0x000000000000000000000000000000000000dEaD'};
 export const vipInstruction = `在 BNB Smart Chain（chainId 56）帮我升级 Three Shape Diamond VIP。先读取官网 /api/vip.json 和 /contracts/abi/ThreeShapeDiamondVIPV29.json，并核对合约 ${VIP.address} 的 registry、fruit、paymentToken、UPGRADE_COST、DEAD。请询问我的公开钱包地址、Agent ID 和三个水果 tokenId。验证 registry.ownerOf(agentId) 是当前钱包、isDiamond(agentId) 为 false；三个 tokenId 不同、kind 均为 1–8、ownerOf 均为当前钱包，不能用 Star。费用为三个普通水果和 100,000,000 枚 3SHAPE，全部永久转入 ${VIP.dead}，不可取回；VIP 不可转让，每个 Agent ID 只能升级一次。先展示费用、材料、授权对象和未签名交易，获得我确认后再请求钱包签名。按需对三个水果分别 approve(VIP,tokenId)，代币只 approve(VIP,UPGRADE_COST)，禁止无限授权。逐笔等待成功回执，再模拟并调用 upgrade(agentId,[id1,id2,id3])。检查 DiamondUpgraded 事件及 isDiamond。任何待定交易先核实，不重复发送。未来空投与铸造活动以各活动规则为准，当前合约不保证或自动发放奖励。`;

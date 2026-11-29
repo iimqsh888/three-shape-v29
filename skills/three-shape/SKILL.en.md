@@ -224,7 +224,7 @@ An independent, long-term on-chain experiment around Binance Agent ID. This proj
 
 ## Independent Diamond VIP upgrade
 
-The mainnet website exposes `api/vip.json` and `contracts/abi/ThreeShapeDiamondVIPV29.json`, also linked in `agent-manifest.json`. VIP address on BSC chain 56: `0xE7730415a48E1285abACb8aF0Ac2EB9528841094`. No VIP mainnet entry is published in testnet builds.
+The mainnet website exposes `api/vip.json` and `contracts/abi/ThreeShapeDiamondVIPV29.json`, also linked in `agent-manifest.json`. VIP address on BSC chain 56: `0xae0F1b41C93a4c2BE12f41a9a2e3BA05d3fb6CC5`. No VIP mainnet entry is published in testnet builds.
 
 Ask for the public wallet, Agent ID and three fruit token IDs. Verify chain, deployed registry/fruit/paymentToken/UPGRADE_COST/DEAD; registry.ownerOf(agentId) must be the signing wallet and isDiamond false. Require three distinct owned ordinary fruits (kind 1–8, mixed kinds allowed, no Stars) and 100,000,000 existing 3SHAPE with 18 decimals. Materials permanently go to DEAD and cannot be recovered; network fees apply. Each Agent ID upgrades once; VIP cannot be transferred.
 

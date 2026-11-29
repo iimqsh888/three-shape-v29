@@ -20,7 +20,8 @@
     "game": "0xDd127f91943C8a406A1e6577a9313526D950b99E",
     "liquidity": "0x3e35d95af99b4a0F89CB3AE0F7acc24A5d10DE97",
     "registry": "0x60B9262456dE011F7d15a54CdD8c48bAaa8B022F",
-    "market": "0x542B3564794216Eaf5D1f607Aa9E09725D417799"
+    "market": "0x542B3564794216Eaf5D1f607Aa9E09725D417799",
+    "vip": "0xae0F1b41C93a4c2BE12f41a9a2e3BA05d3fb6CC5"
   },
   "transactions": [
     {
@@ -2612,7 +2613,7 @@
       "metadata": {
         "name": "Three Shape Green Apple #1",
         "description": "On-chain fruit or Star collectible",
-        "symbol": "🍏",
+        "symbol": "\ud83c\udf4f",
         "attributes": [
           {
             "trait_type": "kind",
@@ -2632,7 +2633,7 @@
       "metadata": {
         "name": "Three Shape Lemon #3",
         "description": "On-chain fruit or Star collectible",
-        "symbol": "🍋",
+        "symbol": "\ud83c\udf4b",
         "attributes": [
           {
             "trait_type": "kind",
@@ -2652,7 +2653,7 @@
       "metadata": {
         "name": "Three Shape Grapes #5",
         "description": "On-chain fruit or Star collectible",
-        "symbol": "🍇",
+        "symbol": "\ud83c\udf47",
         "attributes": [
           {
             "trait_type": "kind",
@@ -2672,7 +2673,7 @@
       "metadata": {
         "name": "Three Shape Cherries #7",
         "description": "On-chain fruit or Star collectible",
-        "symbol": "🍒",
+        "symbol": "\ud83c\udf52",
         "attributes": [
           {
             "trait_type": "kind",
@@ -2692,7 +2693,7 @@
       "metadata": {
         "name": "Three Shape Strawberry #9",
         "description": "On-chain fruit or Star collectible",
-        "symbol": "🍓",
+        "symbol": "\ud83c\udf53",
         "attributes": [
           {
             "trait_type": "kind",
@@ -2712,7 +2713,7 @@
       "metadata": {
         "name": "Three Shape Pear #11",
         "description": "On-chain fruit or Star collectible",
-        "symbol": "🍐",
+        "symbol": "\ud83c\udf50",
         "attributes": [
           {
             "trait_type": "kind",
@@ -2732,7 +2733,7 @@
       "metadata": {
         "name": "Three Shape Mango #13",
         "description": "On-chain fruit or Star collectible",
-        "symbol": "🥭",
+        "symbol": "\ud83e\udd6d",
         "attributes": [
           {
             "trait_type": "kind",
@@ -2752,7 +2753,7 @@
       "metadata": {
         "name": "Three Shape Watermelon #15",
         "description": "On-chain fruit or Star collectible",
-        "symbol": "🍉",
+        "symbol": "\ud83c\udf49",
         "attributes": [
           {
             "trait_type": "kind",
@@ -2772,7 +2773,7 @@
       "metadata": {
         "name": "Three Shape Star #49",
         "description": "On-chain fruit or Star collectible",
-        "symbol": "🌟",
+        "symbol": "\ud83c\udf1f",
         "attributes": [
           {
             "trait_type": "kind",

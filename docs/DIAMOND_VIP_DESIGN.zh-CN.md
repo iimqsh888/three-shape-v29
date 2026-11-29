@@ -1,6 +1,6 @@
 # V2.9 Agent 钻石 VIP 扩展
 
-状态：独立模块已部署 BSC 主网并通过 BscScan 源码验证。合约 `0xE7730415a48E1285abACb8aF0Ac2EB9528841094`；记录见 `deployments/diamond-vip-mainnet/`。官网 VIP 卡片与 Agent 指令接入已实现，发布状态需另行核对。
+状态：独立模块已部署 BSC 主网；BscScan 已相似匹配源码，部署参数与字节码已独立核对。合约 `0xae0F1b41C93a4c2BE12f41a9a2e3BA05d3fb6CC5`；记录见 `deployments/diamond-vip-mainnet-replacement/`。官网 VIP 卡片与 Agent 指令接入已实现，发布状态需另行核对。
 
 ## 最终规则
 

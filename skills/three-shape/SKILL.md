@@ -232,7 +232,7 @@ Three Shape 是独立的链上游戏。此 Skill 使用通用 Markdown 与 `name
 
 ## 独立 Diamond VIP 进阶
 
-官网水果卡片下方的「Agent VIP 进阶入口」提供升级指令。BSC 主网 VIP 合约为 `0xE7730415a48E1285abACb8aF0Ac2EB9528841094`。通过同源 `api/vip.json` 和 `contracts/abi/ThreeShapeDiamondVIPV29.json` 发现部署与 ABI；测试网不提供该主网入口。
+官网水果卡片下方的「Agent VIP 进阶入口」提供升级指令。BSC 主网 VIP 合约为 `0xae0F1b41C93a4c2BE12f41a9a2e3BA05d3fb6CC5`。通过同源 `api/vip.json` 和 `contracts/abi/ThreeShapeDiamondVIPV29.json` 发现部署与 ABI；测试网不提供该主网入口。
 
 升级前读取并核对链 ID 56、registry、fruit、paymentToken、UPGRADE_COST 和 DEAD。询问公开钱包地址、Agent ID、三个水果 tokenId；验证 Registry.ownerOf(agentId) 为当前签名钱包、isDiamond 为 false，三个 tokenId 各不相同、kind 在 1–8、ownerOf 均为当前钱包。消耗 3 枚普通水果（可不同种、不含 Star）及 100,000,000 枚 3SHAPE（18 位精度），材料永久转入 DEAD，不能取回，另需网络费。
 
