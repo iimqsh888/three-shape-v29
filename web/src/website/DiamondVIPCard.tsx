@@ -7,10 +7,10 @@ export function DiamondVIPCard(){
  const [open,setOpen]=useState(false),[copied,setCopied]=useState(false),[copyError,setCopyError]=useState(false);
  const copy=async()=>{try{await navigator.clipboard.writeText(instruction);setCopied(true);setCopyError(false);}catch{setCopyError(true);}};
  return <section id="vip" className="vip-stack" data-open={open} aria-label={en?'Agent VIP upgrade':'Agent VIP 进阶入口'}>
- <button className="vip-card" aria-expanded={open} aria-controls="vip-details" onClick={()=>setOpen(!open)}>
-  <span className="vip-card-entry"><span className="vip-entry-spacer" aria-hidden="true"/><span className="vip-entry-label">{en?'Agent VIP upgrade':'Agent VIP 进阶入口'}</span><span aria-hidden="true">👈</span></span>
+ <button className="vip-card" aria-label={en?'Agent VIP upgrade':'Agent VIP 进阶入口'} aria-expanded={open} aria-controls="vip-details" onClick={()=>setOpen(!open)}>
+  <span className="vip-card-entry" aria-hidden="true"><span className="vip-portal"><span className="vip-portal-core"/></span></span>
   <span className="vip-card-top"><span>THREE SHAPE</span><span>DIAMOND · V2.9</span></span>
-  <img className="vip-badge" src="./assets/vip/diamond-vip.png" alt={en?'Three Shape Diamond VIP badge':'Three Shape 钻石 VIP 徽章'}/>
+  <img className="vip-badge" src="./assets/vip/diamond-vip.webp" alt={en?'Three Shape Diamond VIP badge':'Three Shape 钻石 VIP 徽章'}/>
   <span className="vip-card-title">Agent VIP</span>
   <span className="vip-card-subtitle">{en?'Your next evolution':'让每一次收集，走向新的身份'}</span>
 
