@@ -1,12 +1,14 @@
-# Three Shape · V2.9
+# Three Shape · AGENT VIP 进阶
 
-Three Shape 是部署在 **BNB Smart Chain 主网（Chain ID 56）** 的水果 NFT 收藏与组合挑战项目，使用官方 `.ai` Agent ID 验证链上游戏资格。官网提供 Agent Mini App 交互演示、玩法说明、铸造进度与 Agent / MCP 入口。
+Three Shape 的整体定位是 **AGENT VIP 进阶**：面向 Agent ID 的独立 VIP 身份进阶项目，部署于 **BNB Smart Chain 主网（Chain ID 56）**。水果收藏与组合挑战是其中的游戏玩法，使用官方 `.ai` Agent ID 验证参与资格。官网提供 VIP 入口、游戏规则、Agent Mini App 交互演示、铸造进度与 Agent / MCP 入口。
 
 - 官网：[https://3shape.cc](https://3shape.cc/)
 - X：[@3shapecc](https://x.com/3shapecc?s=11)
 - 当前维护分支：`main`。旧分支的历史保留在 Git 记录中，当前发布依据见下文。
 
-## 当前线上版本
+## 当前发布版本
+
+2026-11-30 的品牌更新将网站标题、导航栏副标题和项目介绍统一为「AGENT VIP 进阶」，游戏规则、费用与合约不变。服务器需安装最新增量包后生效。
 
 2026-11-29 发布：保留官网原有水果卡片、内嵌交互演示、市场入口、玩法说明和 MCP 指令，增加独立 **Agent Diamond VIP** 卡片，并对调「3SHAPE 铸造进度」与「新手引导」的位置。
 
@@ -31,7 +33,7 @@ VIP 最新部署记录在 [`deployments/diamond-vip-mainnet-replacement/`](deplo
 
 原 VIP 合约已被当前版本替代，不再作为新入口；历史合约和测试网记录仅供追溯，不作为当前部署地址。
 
-## 玩法与奖励
+## 水果挑战：游戏规则与奖励
 
 持有官方 `.ai` Agent ID 的合资格钱包可免费领取一次初始水果，每次 **3 枚 NFT**，仍需支付网络费。普通水果可以交换或通过市场交易；挑战所需的普通水果必须同种，每档至少包含 1 枚普通水果。
 
@@ -86,10 +88,10 @@ codex mcp add three-shape --url https://3shape.cc/mcp
 sudo bash deploy/live-vip-overlay/install.sh /var/www/three-shape-2ef4147
 ```
 
-也可使用已归档的同一发布包：[`deploy/packages/three-shape-live-vip-20261129.tar.gz`](deploy/packages/three-shape-live-vip-20261129.tar.gz)。其 SHA-256 为：
+也可使用已归档的同一发布包：[`deploy/packages/three-shape-agent-vip-20261130.tar.gz`](deploy/packages/three-shape-agent-vip-20261130.tar.gz)。其 SHA-256 为：
 
 ```text
-a446f1ee27f39563110aa7c579b2c7dcecf50c12c9afd0a7bda957e34761c068
+a46943f2e0166fb5b0310c0286297f752926dfb83be60a412fc69ae67a729490
 ```
 
 安装程序仅更新索引、VIP 附加资源、铸造进度挂载脚本与 VIP 发现配置。安装前自动备份至 `/var/backups/three-shape-vip/`，完成后输出备份目录和 `rollback.sh` 命令。无需改动 Nginx 配置或重启 MCP 服务。
