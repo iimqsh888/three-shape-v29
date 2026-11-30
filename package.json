@@ -34,7 +34,8 @@
     "test:verification": "npm run compile && node --test --test-isolation=none test/source-verification.test.mjs",
     "test:vip": "node --test test/diamond-vip.evm.test.mjs",
     "test:vip:deployment": "node --test test/diamond-vip-testnet.evm.test.mjs",
-    "deploy:vip:testnet": "node scripts/diamond-vip-testnet.mjs"
+    "deploy:vip:testnet": "node scripts/diamond-vip-testnet.mjs",
+    "build:task-desk": "node scripts/build-task-desk.mjs"
   },
   "devDependencies": {
     "@openzeppelin/contracts": "5.0.2",

@@ -8,15 +8,13 @@ Three Shape 的整体定位是 **AGENT VIP 进阶**：面向 Agent ID 的独立 
 
 ## 当前发布版本
 
-2026-11-30 的品牌更新将网站标题、导航栏副标题和项目介绍统一为「AGENT VIP 进阶」，游戏规则、费用与合约不变。服务器需安装最新增量包后生效。
+2026-11-30：新版官网为 **AGENT VIP 提示词任务台**。采用黑色窄侧栏、暖灰身份区和白色任务操作区，左上角使用项目自己的水果 Logo；中英切换同时更新页面与提示词，手机端也可切换。
 
-2026-11-29 发布：保留官网原有水果卡片、内嵌交互演示、市场入口、玩法说明和 MCP 指令，增加独立 **Agent Diamond VIP** 卡片，并对调「3SHAPE 铸造进度」与「新手引导」的位置。
+任务入口按 Agent 身份、普通水果和 3SHAPE 余额分类，直接复制提示词给用户自己的 Agent。网站不接入 Agentic Wallet，不提供扫码或站内登录，不请求钱包连接。真实交易先由 Agent 提供预览，再由用户自己的钱包确认。
 
-VIP 卡片位于水果卡片后方，收起时底部藏在前景水果卡片下，只露出黑洞入口；点击展开后显示完整透明徽章、进阶材料和 Agent 升级指令。界面采用烟紫底色和白色文字。
+水果挑战保留为游戏玩法，市场、铸造进度和 MCP 指令仍可使用。服务器安装时将原官网游戏演示保存为 `fruit-challenge.html`，不删除市场文件或改动 MCP 服务。
 
-**当前官网使用原站增量发布包。** 线上基础主程序为 `assets/index-CHrim3Wg.js`，新模块通过独立脚本接入。发布时使用 [`deploy/live-vip-overlay/`](deploy/live-vip-overlay/)，不要直接用 `npm run build:card` 的整站输出覆盖 3shape.cc：该源码开发入口与线上 Mini App 展示版本并不完全相同。
-
-原站主程序、玩法脚本和 MCP 服务均不由增量包替换。部署程序会验证基础主程序哈希，版本不符时停止。
+源码在 [`web/task-desk/`](web/task-desk/)，部署程序在 [`deploy/task-desk/`](deploy/task-desk/)。**当前首页应使用任务台安装包，不再使用旧增量包或 `build:card` 的整站产物覆盖。** 合约、费用及进阶规则不变。
 
 ## 主网合约
 
@@ -82,19 +80,17 @@ codex mcp add three-shape --url https://3shape.cc/mcp
 
 已知 3shape.cc 的静态根目录为 `/var/www/three-shape-2ef4147`。更换服务器或站点配置后，应重新核对真实目录。
 
-下载仓库后，在仓库根目录执行：
+在仓库根目录执行：
 
 ```sh
-sudo bash deploy/live-vip-overlay/install.sh /var/www/three-shape-2ef4147
+npm ci
+npm run build:task-desk
+sudo bash deploy/task-desk/install.sh /var/www/three-shape-2ef4147
 ```
 
-也可使用已归档的同一发布包：[`deploy/packages/three-shape-agent-vip-20261130.tar.gz`](deploy/packages/three-shape-agent-vip-20261130.tar.gz)。其 SHA-256 为：
+也可下载本次发布包 [`deploy/packages/three-shape-task-desk-20261130.tar.gz`](deploy/packages/three-shape-task-desk-20261130.tar.gz)，解压后运行其中的 `install.sh`。
 
-```text
-a46943f2e0166fb5b0310c0286297f752926dfb83be60a412fc69ae67a729490
-```
-
-安装程序仅更新索引、VIP 附加资源、铸造进度挂载脚本与 VIP 发现配置。安装前自动备份至 `/var/backups/three-shape-vip/`，完成后输出备份目录和 `rollback.sh` 命令。无需改动 Nginx 配置或重启 MCP 服务。
+程序安装前核对原站版本并备份受影响文件至 `/var/backups/three-shape-task-desk/`，先安装资源、再原子替换首页，完成后输出回滚命令。重复安装保留最初归档的游戏演示。无需更改 Nginx 配置或重启 MCP 服务。
 
 ## 源码开发与记录
 
@@ -107,6 +103,6 @@ npm run compile
 npm --prefix web run dev
 ```
 
-`contracts/` 为合约，`web/` 为源码开发入口，`deploy/live-vip-overlay/` 为当前线上增量模块与安装程序，`skills/three-shape/` 为双语 Agent 指令。
+`contracts/` 为合约，`web/` 为源码开发入口，`web/task-desk/` 为当前任务台源码，`deploy/task-desk/` 为当前安装程序；`deploy/live-vip-overlay/` 是旧版增量模块，`skills/three-shape/` 为双语 Agent 指令。
 
 历史部署、验证报告和测试保留用于核查，不代表另一个当前发布版本。项目没有保管用户私钥或代签权限。Three Shape 为第三方独立项目，与 Binance 无隶属或合作关系。

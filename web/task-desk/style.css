@@ -1,0 +1,88 @@
+#agent-vip-reference-desk{font-family:Inter,'PingFang SC','Microsoft YaHei',sans-serif;color:#272523;padding-top:15px;--hot:#ed4848}
+#agent-vip-reference-desk *{box-sizing:border-box}
+#agent-vip-reference-desk [hidden]{display:none!important}
+#agent-vip-reference-desk button,#agent-vip-reference-desk textarea,#agent-vip-reference-desk a{font-family:inherit}
+#agent-vip-reference-desk button{cursor:pointer}
+#agent-vip-reference-desk button:focus-visible,#agent-vip-reference-desk a:focus-visible,#agent-vip-reference-desk textarea:focus-visible{outline:2px solid #ed7777;outline-offset:3px}
+#agent-vip-reference-desk .preview{font-size:11px;line-height:1.8;color:#96908c;margin:0 0 12px;letter-spacing:.5px}
+#agent-vip-reference-desk .application{display:grid;grid-template-columns:62px 235px minmax(0,1fr);background:#e4dedb;border-radius:28px;overflow:hidden;min-height:680px}
+#agent-vip-reference-desk .rail{display:flex;flex-direction:column;align-items:center;gap:27px;padding:29px 8px 20px;background:#101010;color:#fff}
+#agent-vip-reference-desk .mark{position:relative;width:21px;height:21px;border-radius:50%;background:conic-gradient(#ef7777,#dfb578,#8aa58c,#8295c7,#bc9ab7,#ef7777)}
+#agent-vip-reference-desk .mark:after{content:'';position:absolute;inset:3px;border-radius:50%;background:#101010}
+#agent-vip-reference-desk .rail-nav{display:flex;flex-direction:column;gap:15px;align-items:center;width:100%}
+#agent-vip-reference-desk .rail button{display:flex;align-items:center;justify-content:center;width:40px;height:40px;border:0;background:none;color:#8b8b8b;border-radius:11px}
+#agent-vip-reference-desk .rail button[aria-selected=true]{color:#fff;background:#ffffff16}
+#agent-vip-reference-desk .rail button:hover{color:#fff;background:#ffffff10}
+#agent-vip-reference-desk .rail-bottom{margin-top:auto}
+#agent-vip-reference-desk svg{width:17px;height:17px;flex-shrink:0}
+#agent-vip-reference-desk .overview{padding:27px 21px;background:radial-gradient(ellipse at 80% 0%,#d6c3bb80,transparent 48%),linear-gradient(160deg,#dedbd7,#dfd6d1);min-width:0}
+#agent-vip-reference-desk .overview h1{margin:0;font-size:24px;font-weight:400;line-height:1.5;letter-spacing:-1px;color:#272523}
+#agent-vip-reference-desk .overview .subtitle{font-size:9px;letter-spacing:2px;color:#817975;margin:4px 0 24px;line-height:1.8}
+#agent-vip-reference-desk .section-caption{display:flex;justify-content:space-between;align-items:center;font-size:10px;color:#6a625d;margin:0 0 10px;line-height:1.8}
+#agent-vip-reference-desk .member{position:relative;isolation:isolate;overflow:hidden;padding:18px 16px 17px;border-radius:14px;background:radial-gradient(ellipse at 10% 15%,#67615c55,transparent 65%),linear-gradient(140deg,#393431,#171615);color:#fff;box-shadow:0 12px 24px #5a4a3f15}
+#agent-vip-reference-desk .member .member-head{display:flex;justify-content:space-between;align-items:center;color:#d3c7bf;font-size:9px;letter-spacing:1px;line-height:1.7}
+#agent-vip-reference-desk .member img{display:block;width:100%;height:123px;object-fit:contain;margin:11px auto}
+#agent-vip-reference-desk .member h2{font:400 25px/1.4 Georgia,'Times New Roman',serif;letter-spacing:.3px;margin:0;color:#fff}
+#agent-vip-reference-desk .member .member-foot{display:flex;justify-content:space-between;gap:8px;font-size:9px;color:#a69a93;line-height:1.8;margin:10px 0 0}
+#agent-vip-reference-desk .identity-note{font-size:10px;line-height:1.9;color:#8f837b;margin:12px 2px 25px}
+#agent-vip-reference-desk .quick-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#agent-vip-reference-desk .quick{display:flex;flex-direction:column;align-items:flex-start;gap:16px;min-height:85px;padding:12px;border:1px solid #ffffff1c;border-radius:12px;background:#f2eee95c;color:#766a62;text-align:left;font-size:11px;line-height:1.7}
+#agent-vip-reference-desk .quick:hover{background:#f8f6f183}
+#agent-vip-reference-desk .quick svg{width:15px;height:15px;color:#867970}
+#agent-vip-reference-desk .overview-foot{padding-top:23px;margin-top:21px;border-top:1px solid #87766a20;font-size:9px;line-height:1.9;color:#a19287}
+#agent-vip-reference-desk .canvas{padding:27px 29px 21px;min-width:0;background:#fff;border-radius:28px;margin-left:-1px;position:relative;z-index:1}
+#agent-vip-reference-desk .toolbar{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:30px}
+#agent-vip-reference-desk .wordmark{font-size:13px;font-weight:500;letter-spacing:-.3px;color:#45403b}
+#agent-vip-reference-desk .toolbar-label{display:flex;align-items:center;gap:7px;font-size:10px;line-height:1.7;color:#9b9590;white-space:nowrap}
+#agent-vip-reference-desk .toolbar-label svg{width:14px;height:14px}
+#agent-vip-reference-desk .page-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:25px}
+#agent-vip-reference-desk .eyebrow{font-size:9px;letter-spacing:1.8px;color:#a59c95;line-height:1.8;margin:0 0 7px}
+#agent-vip-reference-desk .page-heading h2{font-size:25px;line-height:1.5;font-weight:400;letter-spacing:-.8px;color:#302b27;margin:0}
+#agent-vip-reference-desk .page-heading p.description{font-size:11px;line-height:1.9;color:#9b918a;margin:6px 0 0}
+#agent-vip-reference-desk .chain{font-size:9px;line-height:1.8;margin-top:10px;color:#a3968d;white-space:nowrap}
+#agent-vip-reference-desk .operation{display:grid;grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr);gap:23px;align-items:start}
+#agent-vip-reference-desk .panel-caption{font-size:12px;font-weight:500;line-height:1.8;margin:0 0 13px;color:#57504b}
+#agent-vip-reference-desk .requirements{display:flex;flex-direction:column;gap:8px}
+#agent-vip-reference-desk .requirement{display:grid;grid-template-columns:25px minmax(0,1fr);gap:9px;align-items:center;width:100%;padding:14px 11px;background:#fff;border:1px solid #efebe8;border-radius:11px;color:#a89c93;text-align:left}
+#agent-vip-reference-desk .requirement[aria-selected=true]{border-color:#e7c8c2;background:#fbf4f1}
+#agent-vip-reference-desk .requirement[aria-selected=true] .req-symbol{color:#b5675b}
+#agent-vip-reference-desk .req-symbol{color:#a2968d;display:flex;align-items:center;justify-content:center}
+#agent-vip-reference-desk .requirement strong{display:block;font-size:12px;font-weight:500;line-height:1.7;color:#5d5048}
+#agent-vip-reference-desk .requirement small{display:block;font-size:9px;line-height:1.8;color:#a99d93;margin-top:2px}
+#agent-vip-reference-desk .list-note{font-size:10px;line-height:1.9;color:#aaa097;margin:12px 2px 0}
+#agent-vip-reference-desk .task-title{font-size:15px;line-height:1.7;font-weight:500;margin:0 0 7px;color:#494039}
+#agent-vip-reference-desk .task-description{font-size:11px;line-height:1.9;color:#9b8f86;margin:0 0 14px}
+#agent-vip-reference-desk .prompt-label{display:flex;align-items:center;justify-content:space-between;font-size:9px;line-height:1.8;color:#a69a91;margin-bottom:6px}
+#agent-vip-reference-desk textarea{box-sizing:border-box;display:block;width:100%;height:128px;resize:vertical;border:1px solid #eae3de;border-radius:11px;background:#fcfbfa;color:#8c7a6b;padding:12px;font-size:12px;line-height:1.8;outline-offset:3px}
+#agent-vip-reference-desk .copy-main{display:flex;justify-content:center;align-items:center;gap:8px;width:100%;padding:12px 8px;margin:12px 0 0;background:var(--hot);border:0;border-radius:10px;color:#fff;font-size:12px;line-height:1.6;font-weight:500}
+#agent-vip-reference-desk .copy-main svg{width:14px;height:14px}
+#agent-vip-reference-desk .full-prompt{display:block;border:0;background:none;color:#a89487;text-align:center;font-size:10px;line-height:1.8;padding:9px 2px;width:100%}
+#agent-vip-reference-desk .feedback{font-size:10px;line-height:1.8;color:#b56e60;margin:7px 0 0;min-height:18px}
+#agent-vip-reference-desk .cost-strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px;margin-top:25px}
+#agent-vip-reference-desk .cost{min-width:0;padding:15px 13px;border-radius:12px;background:linear-gradient(140deg,#342f2b,#181715);color:#fff}
+#agent-vip-reference-desk .cost p{font-size:9px;line-height:1.8;color:#b3a69d;margin:0 0 10px}
+#agent-vip-reference-desk .cost strong{font-size:18px;font-weight:400;line-height:1.4;letter-spacing:-.5px;color:#f5f0eb;overflow-wrap:anywhere}
+#agent-vip-reference-desk .cost small{font-size:9px;margin-left:4px;color:#b2a397}
+#agent-vip-reference-desk .help-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:25px}
+#agent-vip-reference-desk .help{min-width:0;border:1px solid #eee9e5;border-radius:13px;padding:16px;background:#fff}
+#agent-vip-reference-desk .help:first-child{background:linear-gradient(120deg,#f4f0ec,#f8f7f5);border-color:transparent}
+#agent-vip-reference-desk .help h3{display:flex;align-items:center;gap:7px;font-size:12px;font-weight:500;color:#6b5d52;line-height:1.7;margin:0 0 10px}
+#agent-vip-reference-desk .help h3 svg{width:14px;height:14px}
+#agent-vip-reference-desk .help p{font-size:10px;line-height:1.9;margin:0;color:#9e9188}
+#agent-vip-reference-desk .help button{font-size:10px;line-height:1.8;color:#8e7062;border:0;background:transparent;padding:0;margin-top:10px;text-align:left}
+#agent-vip-reference-desk .footer{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding-top:22px;font-size:9px;line-height:1.8;color:#b5aaa2}
+#agent-vip-reference-desk .footer a{color:#a49489;text-decoration:none}
+#agent-vip-reference-desk .information{padding:15px 17px;border:1px solid #eadfd8;border-radius:12px;color:#998576;background:#faf6f2;font-size:11px;line-height:1.9;margin-top:17px}
+#agent-vip-reference-desk .rules{border-top:1px solid #eee8e2;padding-top:20px}
+#agent-vip-reference-desk .rules p{font-size:12px;line-height:1.95;color:#a08f82;margin:0 0 20px}
+#agent-vip-reference-desk .rule-row{display:grid;grid-template-columns:64px 1fr;gap:20px;padding:15px 0;border-bottom:1px solid #eee9e4;font-size:12px;line-height:1.9;color:#948071}
+#agent-vip-reference-desk .rule-row strong{color:#5c4c3e;font-weight:500}
+#agent-vip-reference-desk .rules h3{font-size:16px;font-weight:400;color:#5b4a3d;margin:0 0 14px}
+#agent-vip-reference-desk .simple-action{border:1px solid #e6dad1;border-radius:9px;background:#fff;padding:10px 14px;font-size:11px;color:#92735f;margin-top:18px}
+@media(max-width:850px){#agent-vip-reference-desk .application{grid-template-columns:54px 205px minmax(0,1fr)}#agent-vip-reference-desk .overview{padding:25px 17px}#agent-vip-reference-desk .canvas{padding:25px 22px}#agent-vip-reference-desk .operation{gap:15px;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr)}#agent-vip-reference-desk .cost-strip{gap:8px}#agent-vip-reference-desk .cost{padding:13px 10px}#agent-vip-reference-desk .cost strong{font-size:16px}}
+@media(max-width:700px){#agent-vip-reference-desk .application{grid-template-columns:52px minmax(0,1fr)}#agent-vip-reference-desk .rail{grid-row:1/3;gap:25px;padding-inline:5px}#agent-vip-reference-desk .overview{display:grid;grid-template-columns:1fr 1.1fr;gap:12px 20px;padding:24px 22px}#agent-vip-reference-desk .overview h1{font-size:23px}#agent-vip-reference-desk .overview .subtitle{margin-bottom:12px}#agent-vip-reference-desk .overview .profile-area{grid-row:1/4;grid-column:2}#agent-vip-reference-desk .identity-note{margin:0;grid-column:1}#agent-vip-reference-desk .quick-area,#agent-vip-reference-desk .overview-foot{display:none}#agent-vip-reference-desk .member{padding:13px}#agent-vip-reference-desk .member img{height:68px;margin:8px auto}#agent-vip-reference-desk .member h2{font-size:21px}#agent-vip-reference-desk .member-foot{display:none}#agent-vip-reference-desk .canvas{margin-left:0;border-radius:26px 0 0 0}#agent-vip-reference-desk .cost strong{font-size:18px}}
+@media(max-width:520px){#agent-vip-reference-desk .application{display:block;border-radius:20px}#agent-vip-reference-desk .rail{flex-direction:row;justify-content:space-between;padding:12px 15px;gap:16px}#agent-vip-reference-desk .rail-nav{flex-direction:row;justify-content:flex-end;gap:9px}#agent-vip-reference-desk .rail button{width:42px;height:42px}#agent-vip-reference-desk .rail-bottom{display:none}#agent-vip-reference-desk .overview{padding:21px 20px;gap:6px 16px}#agent-vip-reference-desk .overview h1{font-size:22px}#agent-vip-reference-desk .profile-area .section-caption{display:none}#agent-vip-reference-desk .member .member-head{font-size:8px}#agent-vip-reference-desk .member img{height:70px;margin:6px auto}#agent-vip-reference-desk .member h2{font-size:19px}#agent-vip-reference-desk .overview .subtitle{font-size:8px;letter-spacing:1.3px}#agent-vip-reference-desk .identity-note{font-size:9px}#agent-vip-reference-desk .canvas{padding:22px 20px;border-radius:25px 25px 0 0}#agent-vip-reference-desk .toolbar{margin-bottom:24px}#agent-vip-reference-desk .operation{grid-template-columns:1fr;gap:23px}#agent-vip-reference-desk .requirements{flex-direction:row;gap:7px}#agent-vip-reference-desk .requirement{display:block;text-align:center;padding:12px 5px}#agent-vip-reference-desk .requirement .req-symbol{margin-bottom:7px}#agent-vip-reference-desk .requirement strong{font-size:11px}#agent-vip-reference-desk .requirement small{font-size:9px}#agent-vip-reference-desk .list-note{display:none}#agent-vip-reference-desk .cost-strip{gap:7px}#agent-vip-reference-desk .cost{padding:13px 9px}#agent-vip-reference-desk .cost strong{font-size:17px}#agent-vip-reference-desk .cost small{display:block;margin:3px 0 0}#agent-vip-reference-desk .help-grid{gap:10px}#agent-vip-reference-desk .help{padding:14px}#agent-vip-reference-desk .page-heading h2{font-size:24px}}
+
+#agent-vip-reference-desk .own-logo{display:block;width:32px;height:32px;object-fit:contain;background:#fff;border-radius:8px;padding:2px}body{margin:0;background:#eeeae7}#agent-vip-reference-desk{max-width:1200px;margin:0 auto;padding:30px 22px}#agent-vip-reference-desk .application{box-shadow:0 20px 65px #5a454510}#agent-vip-reference-desk .game-tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}#agent-vip-reference-desk .game-tools .simple-action{margin-top:0;text-decoration:none;display:inline-block}#agent-vip-reference-desk .help button+button{margin-left:12px} @media(max-width:520px){#agent-vip-reference-desk{padding:12px 8px}}
+
+#agent-vip-reference-desk .language-switch{font-size:11px;letter-spacing:.5px;font-weight:500}@media(max-width:520px){#agent-vip-reference-desk .rail-bottom.language-switch{display:flex;margin-top:0;flex-shrink:0}#agent-vip-reference-desk .rail-nav{width:auto;flex:1}}

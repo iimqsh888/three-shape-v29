@@ -1,0 +1,56 @@
+#!/usr/bin/env python3
+import os,sys,json,re,shutil,hashlib,time,stat
+from pathlib import Path
+package=Path(__file__).resolve().parent
+root=Path(sys.argv[1]).resolve(strict=True)
+index=root/'index.html'
+if not index.is_file():raise SystemExit('请传入 3shape.cc 的实际网站根目录，未找到 index.html。')
+previous=index.read_text()
+is_desk='name="three-shape-release" content="task-desk-20261130"' in previous
+baseline=json.loads((package/'baseline.json').read_text())
+if not is_desk:
+ expected=root/baseline['mainBundle']
+ if 'index-CHrim3Wg.js' not in previous or not expected.is_file() or hashlib.sha256(expected.read_bytes()).hexdigest()!=baseline['mainBundleSha256']:raise SystemExit('现有官网版本与已核对基线不符，未修改文件。')
+changes={p.relative_to(package/'payload').as_posix():p.read_bytes() for p in (package/'payload').rglob('*') if p.is_file()}
+legacy=root/'fruit-challenge.html'
+if not legacy.exists():
+ if is_desk:raise SystemExit('缺少原游戏演示文件，停止更新以免丢失原页面。')
+ game=re.sub(r'<!-- three-shape-vip-overlay --><script\b[^>]*></script>','',previous)
+ game=re.sub(r'(["\'])\./assets/v29-mint-vip\.js(?:\?[^"\']*)?\1','"./assets/v29-mint.js"',game)
+ changes['fruit-challenge.html']=game.encode()
+manifest=root/'agent-manifest.json'
+if manifest.is_file():
+ m=json.loads(manifest.read_text());m['name']='Three Shape · AGENT VIP 进阶';m['description']='Prompt-first Agent VIP task desk; no site login or QR pairing.';m['website']='./';m['game']='./fruit-challenge.html';m['vip']={'config':'./api/vip.json','abi':'./contracts/abi/ThreeShapeDiamondVIPV29.json','entry':'./#vip'};changes['agent-manifest.json']=(json.dumps(m,ensure_ascii=False,indent=2)+'\n').encode()
+backup=Path(os.environ.get('THREE_SHAPE_BACKUP_ROOT','/var/backups/three-shape-task-desk'))/(time.strftime('%Y%m%d-%H%M%S')+'-'+str(os.getpid()))
+backup.mkdir(parents=True)
+records=[]
+for rel in changes:
+ target=root/rel
+ if target.is_symlink():raise SystemExit('目标文件是符号链接，已停止：'+str(target))
+ existed=target.exists();record={'path':rel,'existed':existed}
+ if existed:record.update(uid=target.stat().st_uid,gid=target.stat().st_gid)
+ records.append(record)
+ if existed:
+  dst=backup/'files'/rel;dst.parent.mkdir(parents=True,exist_ok=True);shutil.copy2(target,dst)
+(backup/'manifest.json').write_text(json.dumps({'root':str(root),'files':records},indent=2))
+shutil.copy2(package/'rollback.py',backup/'rollback.py')
+(backup/'rollback.sh').write_text('#!/usr/bin/env bash\nset -euo pipefail\npython3 "$(dirname -- "$0")/rollback.py" "$(dirname -- "$0")"\n')
+# Install assets first and replace HTML last, so all referenced resources already exist.
+try:
+ for rel,data in sorted(changes.items(),key=lambda item:item[0]=='index.html'):
+  target=root/rel;target.parent.mkdir(parents=True,exist_ok=True)
+  mode=stat.S_IMODE(target.stat().st_mode) if target.exists() else 0o644
+  owner=target.stat() if target.exists() else index.stat()
+  temp=target.with_name(target.name+'.vip-pending')
+  temp.write_bytes(data);temp.chmod(mode)
+  if os.geteuid()==0:os.chown(temp,owner.st_uid,owner.st_gid)
+  os.replace(temp,target)
+except Exception:
+ import subprocess
+ subprocess.run([sys.executable,str(backup/'rollback.py'),str(backup)],check=True)
+ raise
+print('发布完成：'+str(root))
+print('备份目录：'+str(backup))
+print('回滚命令：sudo bash '+str(backup/'rollback.sh'))
+print('请打开 https://3shape.cc/?v=task-desk-20261130 检查新任务台和中英切换。')
+print('无需修改 Nginx 或重启 MCP 服务，旧版游戏演示位于 /fruit-challenge.html。')

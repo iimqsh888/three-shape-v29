@@ -1,0 +1,18 @@
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import {fileURLToPath} from 'node:url';
+import {build} from 'esbuild';
+const root=fileURLToPath(new URL('../',import.meta.url));
+const payload=path.join(root,'deploy/task-desk/payload');
+const assets=path.join(payload,'assets/task-desk-20261130');
+await fs.mkdir(assets,{recursive:true});
+await build({entryPoints:[path.join(root,'web/task-desk/main.js')],outfile:path.join(assets,'main.js'),bundle:true,format:'iife',minify:true,platform:'browser'});
+await fs.copyFile(path.join(root,'web/task-desk/index.html'),path.join(payload,'index.html'));
+await fs.copyFile(path.join(root,'web/task-desk/style.css'),path.join(assets,'style.css'));
+for(const file of ['badge.webp','logo.png','lucide.min.js','LICENSE-lucide.txt'])await fs.copyFile(path.join(root,'web/task-desk/assets',file),path.join(assets,file));
+await fs.mkdir(path.join(payload,'api'),{recursive:true});
+await fs.mkdir(path.join(payload,'contracts/abi'),{recursive:true});
+const deployed=JSON.parse(await fs.readFile(path.join(root,'deployments/diamond-vip-mainnet-replacement/deployment.json'),'utf8'));
+await fs.writeFile(path.join(payload,'api/vip.json'),JSON.stringify({chainId:56,address:deployed.contract,registry:deployed.dependencies[0],fruit:deployed.dependencies[1],token:deployed.dependencies[2],imageURI:deployed.imageURI,abi:'../contracts/abi/ThreeShapeDiamondVIPV29.json',source:'https://bscscan.com/address/'+deployed.contract+'#code',upgradeCost:'100000000000000000000000000',dead:'0x000000000000000000000000000000000000dEaD',transferable:false,automaticRewards:false},null,2)+'\n');
+await fs.copyFile(path.join(root,'deployments/diamond-vip-mainnet-replacement/verified-abi.json'),path.join(payload,'contracts/abi/ThreeShapeDiamondVIPV29.json'));
+console.log('Standalone task desk prepared:',payload);
