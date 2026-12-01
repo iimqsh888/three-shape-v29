@@ -1,0 +1,106 @@
+{
+  "chainId": 56,
+  "network": "BNB Smart Chain",
+  "contracts": [
+    {
+      "id": "vip",
+      "zh": "Diamond VIP",
+      "en": "Diamond VIP",
+      "address": "0xae0F1b41C93a4c2BE12f41a9a2e3BA05d3fb6CC5",
+      "category": "project"
+    },
+    {
+      "id": "game",
+      "zh": "水果挑战游戏",
+      "en": "Fruit challenge game",
+      "address": "0xDd127f91943C8a406A1e6577a9313526D950b99E",
+      "category": "project"
+    },
+    {
+      "id": "token",
+      "zh": "3SHAPE 代币",
+      "en": "3SHAPE token",
+      "address": "0xb347a0D45c84f485dA649cda973b88b1267AF4B2",
+      "category": "project"
+    },
+    {
+      "id": "nft",
+      "zh": "3FRUIT NFT",
+      "en": "3FRUIT NFT",
+      "address": "0xcC819bFcD4F649A425705c6a0219Cd78920fC952",
+      "category": "project"
+    },
+    {
+      "id": "market",
+      "zh": "水果市场",
+      "en": "Fruit market",
+      "address": "0x542B3564794216Eaf5D1f607Aa9E09725D417799",
+      "category": "project"
+    },
+    {
+      "id": "reserve",
+      "zh": "储备合约",
+      "en": "Reserve",
+      "address": "0x38fA261B207A6b5E8Ea26E76ecb9Ea0A4107C07F",
+      "category": "project"
+    },
+    {
+      "id": "liquidity",
+      "zh": "自动加池合约",
+      "en": "Liquidity manager",
+      "address": "0x3e35d95af99b4a0F89CB3AE0F7acc24A5d10DE97",
+      "category": "project"
+    },
+    {
+      "id": "pair",
+      "zh": "3SHAPE / WBNB 交易对",
+      "en": "3SHAPE / WBNB pair",
+      "address": "0xfBA6F81AF7E1a946AbE9fBb30528d7FDff00A7fe",
+      "category": "project"
+    },
+    {
+      "id": "registry",
+      "zh": "官方 Agent ID Registry",
+      "en": "Official Agent ID Registry",
+      "address": "0x60B9262456dE011F7d15a54CdD8c48bAaa8B022F",
+      "category": "dependency"
+    },
+    {
+      "id": "deploymentFactory",
+      "zh": "部署工厂",
+      "en": "Deployment factory",
+      "address": "0xe584de08E69966E44450741e1245322DD41CAc15",
+      "category": "project"
+    },
+    {
+      "id": "router",
+      "zh": "PancakeSwap V2 路由",
+      "en": "PancakeSwap V2 router",
+      "address": "0x10ED43C718714eb63d5aA57B78B54704E256024E",
+      "category": "dependency"
+    },
+    {
+      "id": "dexFactory",
+      "zh": "PancakeSwap V2 工厂",
+      "en": "PancakeSwap V2 factory",
+      "address": "0xcA143Ce32Fe78f1f7019d7d551a6402fC5350c73",
+      "category": "dependency"
+    },
+    {
+      "id": "wbnb",
+      "zh": "WBNB",
+      "en": "WBNB",
+      "address": "0xbb4CdB9CBd36B01bD1cBaEBF2De08d9173bc095c",
+      "category": "dependency"
+    }
+  ],
+  "addresses": [
+    {
+      "id": "treasury",
+      "zh": "固定收款地址",
+      "en": "Treasury address",
+      "address": "0x19a00449a5af7a51279b401dfe3bf92cb90a2751",
+      "category": "recipient"
+    }
+  ]
+}

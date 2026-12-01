@@ -6,7 +6,7 @@ root=Path(sys.argv[1]).resolve(strict=True)
 index=root/'index.html'
 if not index.is_file():raise SystemExit('请传入 3shape.cc 的实际网站根目录，未找到 index.html。')
 previous=index.read_text()
-is_desk='name="three-shape-release" content="task-desk-20261130"' in previous
+is_desk=bool(re.search(r'name="three-shape-release" content="task-desk-\d{8}"',previous))
 baseline=json.loads((package/'baseline.json').read_text())
 if not is_desk:
  expected=root/baseline['mainBundle']
@@ -52,5 +52,5 @@ except Exception:
 print('发布完成：'+str(root))
 print('备份目录：'+str(backup))
 print('回滚命令：sudo bash '+str(backup/'rollback.sh'))
-print('请打开 https://3shape.cc/?v=task-desk-20261130 检查新任务台和中英切换。')
+print('请打开 https://3shape.cc/?v=task-desk-20261201 检查新任务台和中英切换。')
 print('无需修改 Nginx 或重启 MCP 服务，旧版游戏演示位于 /fruit-challenge.html。')

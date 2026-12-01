@@ -18,6 +18,9 @@ Three Shape 的整体定位是 **AGENT VIP 进阶**：面向 Agent ID 的独立 
 
 ## 主网合约
 
+官网侧栏与页脚的「全部合约地址」打开 `/#contracts`，完整展示当前 13 个主网合约与依赖，并单列固定收款地址；支持中英名称、逐项复制、复制全部以及下载 `api/contracts.json`。
+
+
 | 合约 | BSC 主网地址 |
 | --- | --- |
 | 游戏 | [`0xDd127f91943C8a406A1e6577a9313526D950b99E`](https://bscscan.com/address/0xDd127f91943C8a406A1e6577a9313526D950b99E#code) |
@@ -88,7 +91,7 @@ npm run build:task-desk
 sudo bash deploy/task-desk/install.sh /var/www/three-shape-2ef4147
 ```
 
-也可下载本次发布包 [`deploy/packages/three-shape-task-desk-20261130.tar.gz`](deploy/packages/three-shape-task-desk-20261130.tar.gz)，解压后运行其中的 `install.sh`。
+也可下载本次发布包 [`deploy/packages/three-shape-task-desk-20261201.tar.gz`](deploy/packages/three-shape-task-desk-20261201.tar.gz)，解压后运行其中的 `install.sh`。
 
 程序安装前核对原站版本并备份受影响文件至 `/var/backups/three-shape-task-desk/`，先安装资源、再原子替换首页，完成后输出回滚命令。重复安装保留最初归档的游戏演示。无需更改 Nginx 配置或重启 MCP 服务。
 
